@@ -1,5 +1,4 @@
-{% comment %} Homepage: latest 5 items plus a "More" link. With all=true (the /news/ page): every item. {% endcomment %}
-{% include base_path %}
+{% comment %} Homepage: latest 5 items. With all=true (the /news/ page): every item. {% endcomment %}
 {% if include.all %}{% assign news_limit = 9999 %}{% else %}{% assign news_limit = 5 %}{% endif %}
 {% assign news_en = site.data.news %}
 {% assign news_zh = site.data["news-zh"] %}
@@ -12,8 +11,6 @@
   .news-lang-toggle a { color:inherit; text-decoration:none; margin:0 0.2em; }
   .news-lang-toggle a:hover { text-decoration:underline; }
   .news-lang-toggle .active { font-weight:bold; }
-  .news-more { font-size:0.9em; text-decoration:none; }
-  .news-more:hover { text-decoration:underline; }
   .news-lang-toggle .inactive { opacity:0.7; }
 </style>
 <div style="margin-bottom:0.5em;">
@@ -44,7 +41,6 @@
 </tr>
 {% endfor %}
 </table>
-{% unless include.all %}<a class="news-more" href="{{ base_path }}/news/">More &raquo;</a>{% endunless %}
 </div>
 {% endif %}
 
@@ -67,7 +63,6 @@
 </tr>
 {% endfor %}
 </table>
-{% unless include.all %}<a class="news-more" href="{{ base_path }}/news/">更多 &raquo;</a>{% endunless %}
 </div>
 {% endif %}
 

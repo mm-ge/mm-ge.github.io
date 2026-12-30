@@ -172,9 +172,12 @@
    Priority plus navigation
    ========================================================================== */
 
+$theme-toggle-space: 2.5rem;
+
 .greedy-nav {
   position: relative;
   min-width: 250px;
+  padding-right: $theme-toggle-space; /* room for the theme toggle at the far right */
   background: var(--global-bg-color);
 
   a {
@@ -192,7 +195,7 @@
   button {
     position: absolute;
     height: 2.5rem;
-    right: 0;
+    right: $theme-toggle-space;
     padding: 0 0.5rem;
     border: 0;
     outline: none;
@@ -226,8 +229,16 @@
     }
 
     #theme-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+
       a {
         width: 25px;
+        margin: 0;
         display: flex;
         justify-content: center;
         cursor: pointer;
@@ -263,7 +274,7 @@
   .hidden-links {
     position: absolute;
     top: 100%;
-    right: 0;
+    right: $theme-toggle-space;
     margin-top: 15px;
     padding: 5px;
     border: 1px solid var(--global-border-color);

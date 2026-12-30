@@ -1,0 +1,8 @@
+{% comment %} Citation cards for chosen papers. ids: comma-separated file names in _publications/, without .md {% endcomment %}
+{% assign pub_ids = include.ids | split: "," %}
+{% for pub_id in pub_ids %}
+  {% assign pub_path = "_publications/" | append: pub_id | append: ".md" %}
+  {% for post in site.publications %}
+    {% if post.path == pub_path %}{% include publication-citation.html %}{% endif %}
+  {% endfor %}
+{% endfor %}

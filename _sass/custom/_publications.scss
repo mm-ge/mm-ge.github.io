@@ -1,0 +1,45 @@
+/* Publication list: citation cards (see _includes/publication-citation.html) */
+:root {
+  --pub-card-bg: #fafafa;
+  --pub-card-text: #6b7278;
+  --pub-card-tag: #0077d9;
+  --pub-card-link: #c0392b;
+}
+
+html[data-theme="dark"] {
+  --pub-card-bg: #3a3a3a;
+  --pub-card-text: #d5d8da;
+  --pub-card-tag: #5cb8ff;
+  --pub-card-link: #ff8a80;
+}
+
+.pub-card {
+  margin: 0 0 1em;
+  padding: 1em 1.5em;
+  border-radius: 16px;
+  background: var(--pub-card-bg);
+  color: var(--pub-card-text);
+
+  p {
+    margin: 0;
+    font-size: 1em;
+    line-height: 1.6;
+  }
+
+  a.pub-card__link {
+    color: var(--pub-card-link);
+    font-size: 0.9em;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.pub-card__tag {
+  color: var(--pub-card-tag);
+  font-weight: bold;
+}

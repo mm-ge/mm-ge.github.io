@@ -1,0 +1,18 @@
+{% comment %}
+  One-paragraph citation card: [VENUE'YY] Authors, "Title", in Venue. (Year) [Paper]
+  Front matter used: venue_short, authors (list), title, venue, date, paperurl, slidesurl, bibtexurl
+{% endcomment %}
+<div class="pub-card">
+  <p>
+    {%- if post.venue_short %}<span class="pub-card__tag">[{{ post.venue_short }}]</span> {% endif -%}
+    {%- for author in post.authors -%}
+      {%- unless forloop.first -%}{%- if forloop.last %} and {% else %}, {% endif -%}{%- endunless -%}
+      {%- if author == "Mengmeng Ge" -%}<strong>{{ author }}</strong>{%- else -%}{{ author }}{%- endif -%}
+      {%- if forloop.last %}, {% endif -%}
+    {%- endfor -%}
+    "{{ post.title }}", in {{ post.venue }}. ({{ post.date | date: "%Y" }})
+    {%- if post.paperurl %} <a class="pub-card__link" href="{{ post.paperurl }}">[Paper]</a>{% endif -%}
+    {%- if post.slidesurl %} <a class="pub-card__link" href="{{ post.slidesurl }}">[Slides]</a>{% endif -%}
+    {%- if post.bibtexurl %} <a class="pub-card__link" href="{{ post.bibtexurl }}">[BibTeX]</a>{% endif -%}
+  </p>
+</div>
